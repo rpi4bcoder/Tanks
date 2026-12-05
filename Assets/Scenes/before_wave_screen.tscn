@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cm86unh34afad"]
+
+[ext_resource type="Theme" uid="uid://byeny1sxbwww7" path="res://Assets/Other/main_theme.tres" id="1_fi2e6"]
+[ext_resource type="Script" uid="uid://dcr5n27b3lymr" path="res://Assets/Scripts/before_wave_screen.gd" id="1_h2cit"]
+
+[node name="BetweenWaveScreen" type="Control" unique_id=174673076]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h2cit")
+
+[node name="FadeBox" type="ColorRect" parent="." unique_id=2110503212]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=231658077]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WaveLabel" type="Label" parent="CenterContainer" unique_id=620954629]
+layout_mode = 2
+theme = ExtResource("1_fi2e6")
+text = "WAVE X INCOMING/DEFEATED"

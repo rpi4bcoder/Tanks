@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://gt8f6yuqj1mv"]
+
+[ext_resource type="Texture2D" uid="uid://clt43pdyuw2yf" path="res://Assets/Sprites/gunner.png" id="1_gbjqq"]
+[ext_resource type="Script" uid="uid://8tvwq3rrq4ck" path="res://Assets/Scripts/gunner_bullet.gd" id="1_ry04a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ljrsq"]
+size = Vector2(8, 4)
+
+[node name="GunnerBullet" type="Area2D" unique_id=66095514]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_ry04a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1219852176]
+rotation = -1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("1_gbjqq")
+region_enabled = true
+region_rect = Rect2(19, 0, 1, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1828987577]
+shape = SubResource("RectangleShape2D_ljrsq")

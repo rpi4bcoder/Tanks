@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://byeny1sxbwww7"]
+
+[ext_resource type="FontFile" uid="uid://c0w4bly0rut8e" path="res://Assets/Other/Oswald/static/Oswald-Bold.ttf" id="1_fupmb"]
+
+[resource]
+default_font = ExtResource("1_fupmb")
+default_font_size = 30

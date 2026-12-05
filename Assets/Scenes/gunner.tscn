@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dffrak1qrsu0n"]
+
+[ext_resource type="Texture2D" uid="uid://clt43pdyuw2yf" path="res://Assets/Sprites/gunner.png" id="1_bhk8x"]
+[ext_resource type="Script" uid="uid://4swry3wjdk2p" path="res://Assets/Scripts/gunner.gd" id="1_ki5cn"]
+[ext_resource type="Texture2D" uid="uid://bmonvbyjw01ic" path="res://Assets/Sprites/progress_bar.png" id="3_cgbw4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l26l0"]
+size = Vector2(40, 40)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8j3ka"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkm2c"]
+atlas = ExtResource("3_cgbw4")
+region = Rect2(0, 0, 40, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5rxx"]
+atlas = ExtResource("3_cgbw4")
+region = Rect2(0, 5, 40, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_harqx"]
+atlas = ExtResource("3_cgbw4")
+region = Rect2(0, 10, 40, 4)
+
+[node name="Gunner" type="Area2D" unique_id=813915278 groups=["gunner"]]
+collision_mask = 24
+script = ExtResource("1_ki5cn")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=130477895]
+scale = Vector2(2.7, 2.7)
+texture = ExtResource("1_bhk8x")
+region_enabled = true
+region_rect = Rect2(0, 0, 15, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101748451]
+shape = SubResource("RectangleShape2D_l26l0")
+
+[node name="GunPivot" type="Node2D" parent="." unique_id=621310491]
+
+[node name="Sprite2D" type="Sprite2D" parent="GunPivot" unique_id=67982520]
+position = Vector2(31, 0)
+rotation = -1.5707964
+scale = Vector2(2.7, 2.7)
+texture = ExtResource("1_bhk8x")
+region_enabled = true
+region_rect = Rect2(16, 0, 3, 23)
+
+[node name="ShootPoint" type="Marker2D" parent="GunPivot" unique_id=406567392]
+position = Vector2(57, 0)
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=1836928077]
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=800782118]
+shape = SubResource("SegmentShape2D_8j3ka")
+collision_mask = 16
+
+[node name="UI" type="Control" parent="." unique_id=416567796]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+
+[node name="Health" type="TextureProgressBar" parent="UI" unique_id=287173125]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.3
+anchor_right = 1.0
+anchor_bottom = 0.4
+value = 100.0
+texture_under = SubResource("AtlasTexture_qkm2c")
+texture_over = SubResource("AtlasTexture_f5rxx")
+texture_progress = SubResource("AtlasTexture_harqx")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

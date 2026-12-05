@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://boqfb2be4djab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lm7xt"]
+size = Vector2(8.89, 652)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4ura"]
+size = Vector2(13.58, 1152)
+
+[node name="OffScreenBarrier" type="StaticBody2D" unique_id=876767657 groups=["barriers"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="." unique_id=736200223]
+position = Vector2(0, 324)
+shape = SubResource("RectangleShape2D_lm7xt")
+
+[node name="Right" type="CollisionShape2D" parent="." unique_id=924659006]
+position = Vector2(1151.9857, 322)
+shape = SubResource("RectangleShape2D_lm7xt")
+
+[node name="Top" type="CollisionShape2D" parent="." unique_id=1558838975]
+position = Vector2(576, 1.0840425e-05)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_t4ura")
+
+[node name="Bottom" type="CollisionShape2D" parent="." unique_id=2057452309]
+position = Vector2(576, 648)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_t4ura")

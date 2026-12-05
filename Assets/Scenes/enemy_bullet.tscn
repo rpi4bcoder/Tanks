@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://737bj8vqqe5y"]
+
+[ext_resource type="Script" uid="uid://bteos2ke3y000" path="res://Assets/Scripts/enemy_bullet.gd" id="1_4wrx5"]
+[ext_resource type="Texture2D" uid="uid://b4qc0gx1vcmkv" path="res://Assets/Sprites/still_enemy_gunner.png" id="2_dn54t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ljrsq"]
+size = Vector2(8, 4)
+
+[node name="EnemyBullet" type="Area2D" unique_id=66095514 groups=["bullets"]]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_4wrx5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1219852176]
+rotation = -1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("2_dn54t")
+region_enabled = true
+region_rect = Rect2(19, 0, 1, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1828987577]
+shape = SubResource("RectangleShape2D_ljrsq")
