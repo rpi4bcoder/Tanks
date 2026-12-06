@@ -2,6 +2,7 @@ extends Node
 
 var still_enemy_gunner = preload("res://Assets/Scenes/still_enemy_gunner.tscn")
 var moving_enemy_gunner = preload("res://Assets/Scenes/moving_enemy_gunner.tscn")
+var powerup = preload("res://Assets/Scenes/powerup.tscn")
 var total_waves: int = 4
 var waves_data: Dictionary = {
 	1: [
@@ -34,11 +35,15 @@ var waves_data: Dictionary = {
 		[
 			moving_enemy_gunner,
 			{"reaload_time": 1.5, "max_health": 75, "speed": 175, "player_min_distance": 350}
+		],
+		[
+			powerup,
+			{"sprite2d_region_rect": Rect2(31.025, 0.0, 12.0, 12.0), "sprite2d_scale": Vector2(2.0, 2.0), "effect": {"sheilded": true}}
 		]
 	]
 }
 
-var current_wave: int = 1
+var current_wave: int = 4
 
 func _ready() -> void:
 	load_wave(waves_data[current_wave])
@@ -57,11 +62,16 @@ func load_wave(wave_data: Array):
 	if current_wave != 1:
 		await $UI/BeforeWaveScreen.load_wave_screen_in(current_wave)
 	var e_index: int = 1
+	var p_index: int = 1
 	for e in wave_data:
 		var new_e = (e[0] as PackedScene).instantiate()
 		for p in e[1]:
 			new_e.set(p, e[1][p])
-		new_e.global_position = get_node("EnemySpawningPositions").get_node(str(e_index)).global_position
+		if e[0] == powerup:
+			new_e.global_position = get_node("PowerupSpawningPositions").get_node(str(p_index)).global_position
+			p_index += 1
+		else:
+			new_e.global_position = get_node("EnemySpawningPositions").get_node(str(e_index)).global_position
 		get_node("Enemies").add_child(new_e)
 		e_index += 1
 	await $UI/BeforeWaveScreen.load_wave_screen_out(current_wave)

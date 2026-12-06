@@ -1,7 +1,7 @@
 extends Control
 
 @export var fade_time: float = 1.5
-@export var pause_time: float = 3.0
+@export var pause_time: float = 1.5
 
 func load_wave_screen_in(wave: int):
 	$CenterContainer/WaveLabel.show()

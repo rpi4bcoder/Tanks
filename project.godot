@@ -248,6 +248,7 @@ move_right={
 2d_physics/layer_3="Enemies"
 2d_physics/layer_4="Enemy bullets"
 2d_physics/layer_5="Walls/barriers"
+2d_physics/layer_6="Powerups"
 
 [physics]
 

@@ -27,6 +27,7 @@ reload_time = 0.75
 [node name="OffScreenBarrier" parent="." unique_id=876767657 instance=ExtResource("3_elf4b")]
 
 [node name="EnemySpawningPositions" type="Node2D" parent="." unique_id=1065460607]
+unique_name_in_owner = true
 
 [node name="1" type="Marker2D" parent="EnemySpawningPositions" unique_id=770267060]
 position = Vector2(1088, 576)
@@ -58,3 +59,17 @@ position = Vector2(1088, 64)
 [node name="UI" type="CanvasLayer" parent="." unique_id=474714871]
 
 [node name="BeforeWaveScreen" parent="UI" unique_id=174673076 instance=ExtResource("2_guoxd")]
+
+[node name="PowerupSpawningPositions" type="Node2D" parent="." unique_id=472155643]
+
+[node name="1" type="Marker2D" parent="PowerupSpawningPositions" unique_id=438813204]
+position = Vector2(192, 128)
+
+[node name="2" type="Marker2D" parent="PowerupSpawningPositions" unique_id=799308911]
+position = Vector2(192, 512)
+
+[node name="3" type="Marker2D" parent="PowerupSpawningPositions" unique_id=844343098]
+position = Vector2(896, 128)
+
+[node name="4" type="Marker2D" parent="PowerupSpawningPositions" unique_id=1086180445]
+position = Vector2(896, 512)
