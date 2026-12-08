@@ -4,6 +4,26 @@ var still_enemy_gunner = preload("res://Assets/Scenes/still_enemy_gunner.tscn")
 var moving_enemy_gunner = preload("res://Assets/Scenes/moving_enemy_gunner.tscn")
 var powerup = preload("res://Assets/Scenes/powerup.tscn")
 var total_waves: int = 4
+var powerups: Dictionary = {
+	"speed": 
+		{"sprite2d_region_rect": Rect2(0, 0, 16, 25),
+		"collision_shape_size": Vector2(16, 25),
+		"effect": {"speed": 200}
+		},
+	"health":
+		{"sprite2d_region_rect": Rect2(17, 0, 13, 13),
+		"collision_shape_size": Vector2(13, 13),
+		"has_duration": false,
+		"sprite2d_scale": Vector2(2.0, 2.0),
+		"effect": {"health": 40}
+		},
+	"sheild": {
+		"sprite2d_region_rect": Rect2(31, 0, 12, 12),
+		"collision_shape_size": Vector2(12, 12),
+		"sprite2d_scale": Vector2(2.0, 2.0),
+		"effect": {"sheilded": true}
+	}
+}
 var waves_data: Dictionary = {
 	1: [
 		[
@@ -38,7 +58,7 @@ var waves_data: Dictionary = {
 		],
 		[
 			powerup,
-			{"sprite2d_region_rect": Rect2(31.025, 0.0, 12.0, 12.0), "sprite2d_scale": Vector2(2.0, 2.0), "effect": {"sheilded": true}}
+			powerups["sheild"]
 		]
 	]
 }

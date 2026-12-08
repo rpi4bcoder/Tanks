@@ -65,6 +65,9 @@ func _on_area_entered(area: Area2D) -> void:
 			if area.has_duration:
 				current_powerups_time_left[e] = area.duration
 				current_powerups_effects[e] = area.effect
+			else:
+				set(e, get(e) + area.effect[e])
+				update_health_bar()
 		area.queue_free()
 
 func update_health_bar():

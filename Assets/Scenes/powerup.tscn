@@ -17,4 +17,4 @@ shape = SubResource("RectangleShape2D_gfbhr")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1095569468]
 texture = ExtResource("2_3p6gk")
 region_enabled = true
-region_rect = Rect2(0, 0, 16, 25)
+region_rect = Rect2(31, 0, 12, 12)
