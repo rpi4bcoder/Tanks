@@ -45,6 +45,8 @@ func _process(delta: float) -> void:
 	for p in current_powerups_time_left:
 		current_powerups_time_left[p] -= delta
 		if current_powerups_time_left[p] <= 0.0:
+			for e in current_powerups_effects[p]:
+				set(e, get("default_" + str(e)))
 			current_powerups_time_left.erase(p)
 			current_powerups_effects.erase(p)
 		else:

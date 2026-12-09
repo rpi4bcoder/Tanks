@@ -58,12 +58,12 @@ var waves_data: Dictionary = {
 		],
 		[
 			powerup,
-			powerups["sheild"]
+			powerups["sheild"].merged({"duration": 7.5})
 		]
 	]
 }
 
-var current_wave: int = 4
+var current_wave: int = 1
 
 func _ready() -> void:
 	load_wave(waves_data[current_wave])
