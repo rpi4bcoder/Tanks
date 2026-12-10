@@ -64,6 +64,7 @@ var waves_data: Dictionary = {
 }
 
 var current_wave: int = 1
+var enemy_count: int = 0
 
 func _ready() -> void:
 	load_wave(waves_data[current_wave])
@@ -76,6 +77,7 @@ func _process(_delta: float) -> void:
 		get_tree().call_group("bullets", "queue_free")
 		$Gunner.health = $Gunner.max_health
 		$Gunner.update_health_bar()
+	update_top_bar()
 	
 func load_wave(wave_data: Array):
 	get_tree().paused = true
@@ -95,5 +97,9 @@ func load_wave(wave_data: Array):
 		get_node("Enemies").add_child(new_e)
 		e_index += 1
 	await $UI/BeforeWaveScreen.load_wave_screen_out(current_wave)
+	enemy_count = e_index
 	get_tree().paused = false
 	
+func update_top_bar():
+	$UI/TopBar/HBoxContainer/WaveLabel.text = "WAVE " + str(current_wave)
+	$UI/TopBar/HBoxContainer/WaveProgressBarOffsetContainer/WaveProgressBar.value = 100 - (float(get_node("Enemies").get_child_count()) / (enemy_count - 1)) * 100.0

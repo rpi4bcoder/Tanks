@@ -19,7 +19,7 @@ region = Rect2(0, 5, 40, 4)
 atlas = ExtResource("3_8or7u")
 region = Rect2(0, 15, 40, 4)
 
-[node name="MovingEnemyGunner" type="Area2D" unique_id=813915278]
+[node name="MovingEnemyGunner" type="Area2D" unique_id=813915278 groups=["enemies"]]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_7ohok")

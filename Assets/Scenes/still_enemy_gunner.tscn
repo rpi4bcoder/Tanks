@@ -48,7 +48,7 @@ position = Vector2(57, 0)
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=2105495487]
 
-[node name="UI" type="Control" parent="." unique_id=120524838]
+[node name="UI" type="Control" parent="." unique_id=120524838 groups=["enemies"]]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -20.0

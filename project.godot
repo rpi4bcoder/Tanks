@@ -29,6 +29,7 @@ run/main_run_args="--display-driver wayland"
 gunner=""
 barriers=""
 bullets=""
+enemies=""
 
 [input]
 
